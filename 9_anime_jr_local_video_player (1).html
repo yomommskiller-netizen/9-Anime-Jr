@@ -188,125 +188,275 @@
     </aside>
   </main>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-2xl transition-all"></div>
-
   <!-- Auth Modal (Log In / Sign Up) -->
-  <div id="authModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="authModalTitle" class="text-xl font-bold text-white">Log In</h3>
-        <button id="closeAuthModal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-400 mb-4">
-        First account registered automatically receives <strong class="text-amber-300">Admin</strong> permissions to manage users, uploads, and the content blocklist.
-      </p>
-
-      <form id="authForm" class="space-y-3.5">
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 relative">
+      <button id="closeAuthModal" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white transition text-lg leading-none">✕</button>
+      <h2 id="authModalTitle" class="text-xl font-bold text-white mb-4">Log In</h2>
+      <form id="authForm" class="space-y-4">
         <div id="usernameFieldWrapper" class="hidden">
-          <label class="block text-xs font-medium text-slate-300 mb-1">Username (3–20 chars, letters/numbers/_)</label>
-          <input id="authUsername" type="text" placeholder="e.g. AnimeFan99" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
+          <label for="authUsername" class="block text-xs font-semibold text-slate-300 mb-1">Username</label>
+          <input id="authUsername" type="text" placeholder="e.g. OtakuHero" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Email</label>
-          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
+          <label for="authEmail" class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
-          <input id="authPassword" type="password" required minlength="6" placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
+          <label for="authPassword" class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input id="authPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
         </div>
-
-        <p id="authError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2"></p>
-
-        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition">
-          Log In
-        </button>
+        <p id="authError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2"></p>
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition">Log In</button>
       </form>
-
-      <div class="mt-4 text-center text-xs text-slate-400">
+      <p class="text-xs text-slate-400 text-center mt-4">
         <span id="authSwitchText">Don't have an account?</span>
-        <button id="authSwitchBtn" class="text-brand-400 hover:text-brand-300 font-semibold ml-1">Sign Up</button>
-      </div>
+        <button id="authSwitchBtn" type="button" class="text-brand-400 hover:text-brand-300 font-semibold ml-1">Sign Up</button>
+      </p>
     </div>
   </div>
 
   <!-- Upload Modal -->
-  <div id="uploadModal" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-white">Upload to Repository</h3>
-        <button id="closeUploadModal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 relative">
+      <button id="closeUploadModal" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white transition text-lg leading-none">✕</button>
+      <h2 class="text-xl font-bold text-white mb-4">Upload Episode</h2>
       <form id="uploadForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Episode Title</label>
-          <input id="uploadTitle" type="text" required placeholder="e.g. Episode 01 — The Beginning" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
+          <label for="uploadTitle" class="block text-xs font-semibold text-slate-300 mb-1">Episode Title</label>
+          <input id="uploadTitle" type="text" required placeholder="e.g. Episode 01 - Awakening" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Description (optional)</label>
-          <textarea id="uploadDesc" rows="2" placeholder="Short summary of the episode..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500 resize-none"></textarea>
+          <label for="uploadDesc" class="block text-xs font-semibold text-slate-300 mb-1">Description (optional)</label>
+          <textarea id="uploadDesc" rows="2" placeholder="Short episode summary..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Video File (.mp4, .webm, .mkv, .mov)</label>
-          <input id="uploadFile" type="file" accept="video/*,.mkv" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-600 file:text-white hover:file:bg-brand-500 bg-slate-950 border border-slate-800 rounded-xl p-2" />
+          <label for="uploadFile" class="block text-xs font-semibold text-slate-300 mb-1">Video File (.mp4, .webm, .mkv, .mov)</label>
+          <input id="uploadFile" type="file" accept="video/*,.mkv" required class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-600 file:text-white hover:file:bg-brand-500" />
         </div>
-
-        <p id="uploadError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2"></p>
-
+        <p id="uploadError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2"></p>
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="cancelUploadBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition">Add Episode</button>
+          <button id="cancelUploadBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition">Add to Repository</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Admin Panel Modal -->
-  <div id="adminModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between p-5 border-b border-slate-800">
-        <div>
-          <h3 class="text-xl font-bold text-white">Admin Panel</h3>
-          <p class="text-xs text-slate-400">Manage registered users, moderate uploads, and edit the leetspeak blocklist.</p>
-        </div>
-        <button id="closeAdminModal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 relative space-y-6">
+      <button id="closeAdminModal" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white transition text-lg leading-none">✕</button>
+      <div>
+        <h2 class="text-xl font-bold text-white">Admin Panel</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Manage users, moderation roles, and the content blocklist.</p>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-6 flex-1">
-        <!-- Users Table -->
-        <div>
-          <h4 class="text-sm font-bold text-white mb-2.5">Registered Users</h4>
-          <div id="adminUsersList" class="space-y-2"></div>
-        </div>
+      <div>
+        <h3 class="text-sm font-bold text-white mb-2">Registered Users</h3>
+        <div id="adminUsersList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
 
-        <!-- Blocklist Editor -->
-        <div class="border-t border-slate-800 pt-5">
-          <h4 class="text-sm font-bold text-white mb-1">Content Blocklist (Leetspeak-aware)</h4>
-          <p class="text-xs text-slate-400 mb-3">Comma-separated words blocked from usernames, titles, descriptions, and filenames.</p>
-          <div class="flex gap-2">
-            <input id="blocklistInput" type="text" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500" />
-            <button id="saveBlocklistBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition">Save</button>
-          </div>
-        </div>
+      <div class="border-t border-slate-800 pt-4">
+        <label for="blocklistInput" class="block text-sm font-bold text-white mb-1">Blocked Words (comma-separated)</label>
+        <textarea id="blocklistInput" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-500"></textarea>
+        <button id="saveBlocklistBtn" type="button" class="mt-2 px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">
+          Save Blocklist
+        </button>
       </div>
     </div>
   </div>
 
-  <script>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-2xl transition-all"></div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==============================
+    // Cloud Storage Setup (Firestore)
+    // ==============================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let db = null;
+    let auth = null;
+    let cloudUser = null;
+    let cloudReady = false;
+
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          return false;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+
+        cloudReady = Boolean(cloudUser && db);
+        if (cloudReady) {
+          subscribeToCloudData();
+        }
+        return cloudReady;
+      } catch (err) {
+        console.warn('Cloud storage unavailable, using local session:', err);
+        cloudReady = false;
+        return false;
+      }
+    }
+
+    // Strict Paths (RULE 1) & Simple Collection Queries (RULE 2)
+    function subscribeToCloudData() {
+      if (!cloudUser || !db) return;
+
+      // 1. Sync Users List (cross-device for Head Admin / Admins)
+      const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'users');
+      onSnapshot(
+        usersCol,
+        (snapshot) => {
+          const cloudUsers = [];
+          snapshot.forEach((docSnap) => {
+            cloudUsers.push({ uid: docSnap.id, ...docSnap.data() });
+          });
+          users = cloudUsers;
+          if (currentUser) {
+            const refreshed = users.find((u) => u.uid === currentUser.uid);
+            if (refreshed) {
+              if (refreshed.status === 'banned' && !isHeadAdmin(refreshed)) {
+                currentUser = null;
+                localStorage.removeItem(STORAGE_KEY_SESSION);
+                showToast('Your account has been banned by an administrator.');
+              } else {
+                currentUser = refreshed;
+              }
+            }
+          }
+          updateAuthUI();
+          if (!adminModal.classList.contains('hidden')) {
+            renderAdminUsers();
+          }
+        },
+        (err) => console.error('Users sync error:', err)
+      );
+
+      // 2. Sync Blocklist
+      const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'moderation');
+      onSnapshot(
+        settingsDoc,
+        (snap) => {
+          if (snap.exists() && Array.isArray(snap.data().blocklist)) {
+            blocklist = snap.data().blocklist;
+            if (!adminModal.classList.contains('hidden')) {
+              blocklistInput.value = blocklist.join(', ');
+            }
+          }
+        },
+        (err) => console.error('Blocklist sync error:', err)
+      );
+
+      // 3. Sync Repository Episodes Metadata
+      const episodesCol = collection(db, 'artifacts', appId, 'public', 'data', 'episodes');
+      onSnapshot(
+        episodesCol,
+        (snapshot) => {
+          const localBlobUrls = new Map(episodes.map((e) => [e.id, e.url]));
+          const cloudEps = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            cloudEps.push({
+              id: docSnap.id,
+              ...data,
+              url: localBlobUrls.get(docSnap.id) || data.url || ''
+            });
+          });
+          // Sort newest first in JS memory (RULE 2: no orderBy)
+          cloudEps.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          episodes = cloudEps;
+          renderPlaylist();
+        },
+        (err) => console.error('Episodes sync error:', err)
+      );
+
+      // 4. Sync Watch Progress (per cloud user)
+      const progressDoc = doc(db, 'artifacts', appId, 'users', cloudUser.uid, 'preferences', 'progress');
+      onSnapshot(
+        progressDoc,
+        (snap) => {
+          if (snap.exists() && snap.data().map) {
+            progressMap = { ...progressMap, ...snap.data().map };
+            renderPlaylist();
+          }
+        },
+        (err) => console.error('Progress sync error:', err)
+      );
+    }
+
+    async function saveUserToCloud(userObj) {
+      if (!cloudReady || !cloudUser) return;
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userObj.uid), userObj);
+    }
+
+    async function removeUserFromCloud(uid) {
+      if (!cloudReady || !cloudUser) return;
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', uid));
+    }
+
+    async function saveBlocklistToCloud(list) {
+      if (!cloudReady || !cloudUser) return;
+      await setDoc(
+        doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'moderation'),
+        { blocklist: list }
+      );
+    }
+
+    async function saveEpisodeToCloud(ep) {
+      if (!cloudReady || !cloudUser) return;
+      // Save metadata to cloud (local blob URLs only exist in the current tab)
+      const { url, ...metadata } = ep;
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'episodes', ep.id), {
+        ...metadata,
+        createdAt: ep.createdAt || Date.now()
+      });
+    }
+
+    async function deleteEpisodeFromCloud(epId) {
+      if (!cloudReady || !cloudUser) return;
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'episodes', epId));
+    }
+
+    let progressSaveTimer = null;
+    function queueProgressCloudSave() {
+      if (!cloudReady || !cloudUser) return;
+      clearTimeout(progressSaveTimer);
+      progressSaveTimer = setTimeout(async () => {
+        try {
+          await setDoc(
+            doc(db, 'artifacts', appId, 'users', cloudUser.uid, 'preferences', 'progress'),
+            { map: progressMap }
+          );
+        } catch (err) {
+          console.error('Progress save error:', err);
+        }
+      }, 2000);
+    }
+
     // ==============================
     // Storage Keys & State
     // ==============================
@@ -315,6 +465,10 @@
     const STORAGE_KEY_PROGRESS = '9animejr_progress_v2';
     const STORAGE_KEY_BLOCKLIST = '9animejr_blocklist_v2';
     const DEFAULT_BLOCKLIST = ['badword', 'slur', 'explicit', 'nsfw', 'spam', 'scam', 'xxx', 'hate', 'phish', 'malware'];
+
+    // Head Admin identity (only this account can grant or revoke admin permissions)
+    const HEAD_ADMIN_EMAIL = 'thecourtjesteryt@outlook.com';
+    const HEAD_ADMIN_USERNAME = 'Shyz0';
 
     let blocklist = loadJSON(STORAGE_KEY_BLOCKLIST, DEFAULT_BLOCKLIST);
     let users = loadJSON(STORAGE_KEY_USERS, []);
@@ -438,19 +592,34 @@
     function containsBlockedWord(text) {
       const clean = normalizeText(text);
       return blocklist.some((word) => {
-        const normWord = normalizeText(word);
-        return normWord.length > 0 && clean.includes(normWord);
+        const w = normalizeText(word);
+        return w.length > 0 && clean.includes(w);
       });
     }
 
-    function validateUsername(name) {
-      if (!/^[a-zA-Z0-9_]{3,20}$/.test(name)) {
-        return 'Username must be 3–20 characters (letters, numbers, underscores only).';
+    function validateUsername(username) {
+      if (!username || username.length < 3 || username.length > 20) {
+        return 'Username must be between 3 and 20 characters.';
       }
-      if (containsBlockedWord(name)) {
-        return 'That username contains disallowed content.';
+      if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        return 'Username can only contain letters, numbers, and underscores.';
+      }
+      if (containsBlockedWord(username)) {
+        return 'That username contains disallowed words.';
       }
       return null;
+    }
+
+    function isHeadAdmin(user) {
+      return Boolean(
+        user &&
+        user.email &&
+        user.email.toLowerCase() === HEAD_ADMIN_EMAIL.toLowerCase()
+      );
+    }
+
+    function isAdmin(user) {
+      return Boolean(user && (user.role === 'admin' || user.role === 'head_admin' || isHeadAdmin(user)));
     }
 
     // ==============================
@@ -462,11 +631,15 @@
         loggedInControls.classList.remove('hidden');
         loggedInControls.classList.add('flex');
         navUsername.textContent = currentUser.username;
-        navRoleBadge.textContent = currentUser.role === 'admin' ? 'Admin' : 'Member';
-        navRoleBadge.className = currentUser.role === 'admin'
-          ? 'text-[10px] uppercase tracking-wider font-bold text-amber-400'
-          : 'text-[10px] uppercase tracking-wider font-bold text-brand-400';
-        openAdminBtn.classList.toggle('hidden', currentUser.role !== 'admin');
+        const head = isHeadAdmin(currentUser);
+        const admin = isAdmin(currentUser);
+        navRoleBadge.textContent = head ? 'Head Admin' : (admin ? 'Admin' : 'Member');
+        navRoleBadge.className = head
+          ? 'text-[10px] uppercase tracking-wider font-bold text-amber-300'
+          : (admin
+              ? 'text-[10px] uppercase tracking-wider font-bold text-amber-400'
+              : 'text-[10px] uppercase tracking-wider font-bold text-brand-400');
+        openAdminBtn.classList.toggle('hidden', !admin);
       } else {
         loggedOutControls.classList.remove('hidden');
         loggedInControls.classList.add('hidden');
@@ -521,23 +694,29 @@
           authError.classList.remove('hidden');
           return;
         }
-        const isFirst = users.length === 0;
+        const isHead = email === HEAD_ADMIN_EMAIL.toLowerCase();
+        if (!isHead && username.toLowerCase() === HEAD_ADMIN_USERNAME.toLowerCase()) {
+          authError.textContent = 'That username is reserved.';
+          authError.classList.remove('hidden');
+          return;
+        }
         const newUser = {
           uid: `u_${Date.now()}`,
-          username,
+          username: isHead ? HEAD_ADMIN_USERNAME : username,
           email,
           password,
-          role: isFirst ? 'admin' : 'user',
+          role: isHead ? 'head_admin' : 'user',
           status: 'active',
         };
         users.push(newUser);
         saveJSON(STORAGE_KEY_USERS, users);
+        saveUserToCloud(newUser);
         localStorage.setItem(STORAGE_KEY_SESSION, newUser.uid);
         currentUser = newUser;
         updateAuthUI();
         authModal.classList.add('hidden');
         authForm.reset();
-        showToast(`Welcome, ${username}!${isFirst ? ' (Admin)' : ''}`);
+        showToast(`Welcome, ${newUser.username}!${isHead ? ' (Head Admin)' : ''}`);
       } else {
         const found = users.find((u) => u.email === email && u.password === password);
         if (!found) {
@@ -545,10 +724,17 @@
           authError.classList.remove('hidden');
           return;
         }
-        if (found.status === 'banned') {
+        if (found.status === 'banned' && !isHeadAdmin(found)) {
           authError.textContent = 'This account has been banned by an administrator.';
           authError.classList.remove('hidden');
           return;
+        }
+        // Ensure Head Admin role stays synced on login
+        if (isHeadAdmin(found)) {
+          found.role = 'head_admin';
+          found.status = 'active';
+          saveJSON(STORAGE_KEY_USERS, users);
+          saveUserToCloud(found);
         }
         localStorage.setItem(STORAGE_KEY_SESSION, found.uid);
         currentUser = found;
@@ -607,8 +793,10 @@
         size: file.size,
         uploaderName: currentUser.username,
         uploaderUid: currentUser.uid,
+        createdAt: Date.now()
       };
       episodes.unshift(ep);
+      saveEpisodeToCloud(ep);
       uploadModal.classList.add('hidden');
       uploadForm.reset();
       renderPlaylist();
@@ -652,6 +840,7 @@
       if (!ep) return;
       progressMap[ep.fileName] = Math.floor(videoPlayer.currentTime);
       saveJSON(STORAGE_KEY_PROGRESS, progressMap);
+      queueProgressCloudSave();
     });
 
     skipIntroBtn.addEventListener('click', () => {
@@ -693,7 +882,7 @@
       filtered.forEach((ep) => {
         const isActive = ep.id === activeEpisodeId;
         const saved = progressMap[ep.fileName] || 0;
-        const canDelete = currentUser && currentUser.role === 'admin';
+        const canDelete = isAdmin(currentUser);
 
         const card = document.createElement('div');
         card.className = `p-3 rounded-xl border transition cursor-pointer flex items-start justify-between gap-2 ${
@@ -715,6 +904,7 @@
           if (e.target.dataset.del) {
             e.stopPropagation();
             episodes = episodes.filter((item) => item.id !== ep.id);
+            deleteEpisodeFromCloud(ep.id);
             if (activeEpisodeId === ep.id) {
               activeEpisodeId = null;
               videoPlayer.removeAttribute('src');
@@ -743,35 +933,60 @@
     // ==============================
     function renderAdminUsers() {
       adminUsersList.innerHTML = '';
+      const viewerIsHead = isHeadAdmin(currentUser);
+
       users.forEach((u) => {
+        const targetIsHead = isHeadAdmin(u);
+        const targetIsAdmin = isAdmin(u);
+        const roleLabel = targetIsHead ? 'Head Admin' : (targetIsAdmin ? 'Admin' : 'Member');
+        const roleClass = targetIsHead
+          ? 'bg-amber-500/25 text-amber-200 border border-amber-500/40'
+          : (targetIsAdmin ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300');
+
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800';
         row.innerHTML = `
           <div class="min-w-0">
             <p class="text-sm font-semibold text-white truncate">
               ${u.username}
-              <span class="ml-1.5 text-[10px] uppercase px-2 py-0.5 rounded-full ${u.role === 'admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300'}">${u.role}</span>
+              <span class="ml-1.5 text-[10px] uppercase px-2 py-0.5 rounded-full ${roleClass}">${roleLabel}</span>
               ${u.status === 'banned' ? '<span class="ml-1 text-[10px] uppercase px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">Banned</span>' : ''}
             </p>
             <p class="text-xs text-slate-400 truncate">${u.email}</p>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${u.uid !== currentUser?.uid ? `
+          <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+            ${u.uid !== currentUser?.uid && !targetIsHead ? `
+              ${viewerIsHead ? `
+                <button data-toggle-admin="${u.uid}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-brand-500/40 text-brand-300 hover:bg-brand-500/10">
+                  ${targetIsAdmin ? 'Revoke Admin' : 'Make Admin'}
+                </button>
+              ` : ''}
               <button data-ban="${u.uid}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${u.status === 'banned' ? 'border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/10' : 'border-amber-500/30 text-amber-300 hover:bg-amber-500/10'}">
                 ${u.status === 'banned' ? 'Unban' : 'Ban'}
               </button>
               <button data-remove="${u.uid}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-red-500/30 text-red-400 hover:bg-red-500/10">
                 Remove
               </button>
-            ` : '<span class="text-xs text-slate-500">You</span>'}
+            ` : `<span class="text-xs text-slate-500">${targetIsHead ? 'Head Admin' : 'You'}</span>`}
           </div>
         `;
 
+        const toggleAdminBtn = row.querySelector('[data-toggle-admin]');
+        if (toggleAdminBtn && viewerIsHead) {
+          toggleAdminBtn.addEventListener('click', () => {
+            u.role = u.role === 'admin' ? 'user' : 'admin';
+            saveJSON(STORAGE_KEY_USERS, users);
+            saveUserToCloud(u);
+            renderAdminUsers();
+            showToast(`${u.username} is now ${u.role === 'admin' ? 'an Admin' : 'a Member'}`);
+          });
+        }
         const banBtn = row.querySelector('[data-ban]');
         if (banBtn) {
           banBtn.addEventListener('click', () => {
             u.status = u.status === 'banned' ? 'active' : 'banned';
             saveJSON(STORAGE_KEY_USERS, users);
+            saveUserToCloud(u);
             renderAdminUsers();
             showToast(`${u.username} is now ${u.status}`);
           });
@@ -781,6 +996,7 @@
           remBtn.addEventListener('click', () => {
             users = users.filter((item) => item.uid !== u.uid);
             saveJSON(STORAGE_KEY_USERS, users);
+            removeUserFromCloud(u.uid);
             renderAdminUsers();
             showToast(`Removed user ${u.username}`);
           });
@@ -790,7 +1006,7 @@
     }
 
     openAdminBtn.addEventListener('click', () => {
-      if (!currentUser || currentUser.role !== 'admin') return;
+      if (!isAdmin(currentUser)) return;
       blocklistInput.value = blocklist.join(', ');
       renderAdminUsers();
       adminModal.classList.remove('hidden');
@@ -804,13 +1020,14 @@
         .map((w) => w.trim().toLowerCase())
         .filter(Boolean);
       saveJSON(STORAGE_KEY_BLOCKLIST, blocklist);
+      saveBlocklistToCloud(blocklist);
       showToast('Blocklist updated');
     });
 
     // ==============================
-    // Restore Session on Load
+    // Restore Session & Init Cloud
     // ==============================
-    (function init() {
+    (async function init() {
       const savedUid = localStorage.getItem(STORAGE_KEY_SESSION);
       if (savedUid) {
         const found = users.find((u) => u.uid === savedUid);
@@ -819,6 +1036,10 @@
         }
       }
       updateAuthUI();
+      const connected = await initCloudStorage();
+      if (connected) {
+        showToast('Connected to cloud storage');
+      }
     })();
   </script>
 </body>
